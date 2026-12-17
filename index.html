@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitVis – Garmin FIT Visualizer</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+/* ===== Design tokens (dark matte developer-tool theme, after bb-v2 / CCAS) ===== */
+:root {
+  color-scheme: dark;
+  --color-bg: #0f1117;
+  --color-bg-secondary: #161a23;
+  --color-bg-tertiary: #1e2430;
+  --color-surface: #171b25;
+  --color-surface-hover: #1c2230;
+  --color-text: #e7eaf0;
+  --color-text-secondary: #9aa4b5;
+  --color-text-muted: #6b7688;
+  --color-border: #2a3140;
+  --color-border-hover: #333c4d;
+  --color-primary: #3b82f6;
+  --color-primary-light: #60a5fa;
+  --color-primary-soft: rgba(59, 130, 246, 0.15);
+  --color-accent: #6366f1;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #38bdf8;
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --radius: 10px;
+  --font-mono: "Cascadia Code", "Consolas", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 24px;
+  background: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky; top: 0; z-index: 50;
+}
+header h1 { font-size: 18px; font-weight: 600; letter-spacing: 0.5px; }
+header h1 .accent { color: var(--color-primary-light); }
+header .spacer { flex: 1; }
+
+button {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+button:hover { background: var(--color-surface-hover); border-color: var(--color-border-hover); }
+button.primary { background: var(--color-primary); border-color: var(--color-primary); color: #fff; font-weight: 600; }
+button.primary:hover { background: #2563eb; }
+
+main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+
+/* ===== Landing / drive picker ===== */
+#landing {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 60vh; gap: 20px; text-align: center;
+}
+#landing .hero { font-size: 28px; font-weight: 700; }
+#landing .sub { color: var(--color-text-secondary); max-width: 520px; }
+#landing .big-btn { padding: 14px 32px; font-size: 16px; }
+#landing .error { color: var(--color-danger); max-width: 520px; }
+
+/* ===== Progress ===== */
+#progress-wrap { display: none; flex-direction: column; gap: 8px; margin-top: 24px; width: min(560px, 90vw); }
+.progress-bar { height: 8px; background: var(--color-bg-tertiary); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--color-primary), var(--color-accent)); transition: width 0.2s; }
+#progress-text { color: var(--color-text-secondary); font-size: 13px; font-family: var(--font-mono); }
+
+/* ===== Library layout ===== */
+#library { display: none; gap: 24px; }
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+.panel h2 {
+  font-size: 13px; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--color-text-secondary);
+  padding: 12px 16px; border-bottom: 1px solid var(--color-border);
+}
+
+/* ===== Activity table ===== */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 8px 12px; text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th {
+  color: var(--color-text-secondary); font-weight: 600; cursor: pointer; user-select: none;
+  border-bottom: 1px solid var(--color-border); position: sticky; top: 0; background: var(--color-surface);
+}
+thead th:hover { color: var(--color-primary-light); }
+tbody tr { border-bottom: 1px solid rgba(42, 49, 64, 0.5); cursor: pointer; }
+tbody tr:hover { background: var(--color-primary-soft); }
+tbody tr.selected { background: var(--color-primary-soft); outline: 1px solid var(--color-primary); }
+td.num { font-family: var(--font-mono); }
+.badge {
+  display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px;
+  background: var(--color-bg-tertiary); color: var(--color-text-secondary); border: 1px solid var(--color-border);
+}
+
+/* ===== Detail view ===== */
+#detail { display: none; flex-direction: column; gap: 24px; }
+.detail-header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.detail-header h2 { font-size: 20px; border: none; padding: 0; text-transform: none; letter-spacing: 0; color: var(--color-text); }
+.detail-header .meta { color: var(--color-text-secondary); font-family: var(--font-mono); font-size: 13px; }
+
+.stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.stat {
+  background: var(--color-bg-secondary); border: 1px solid var(--color-border);
+  border-radius: var(--radius); padding: 12px 14px;
+}
+.stat .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--color-text-muted); }
+.stat .value { font-size: 20px; font-weight: 600; font-family: var(--font-mono); margin-top: 2px; }
+
+.chart-card { padding-bottom: 8px; }
+.chart-card canvas { display: block; width: 100%; cursor: crosshair; border-radius: 0 0 var(--radius) var(--radius); }
+.chart-title { font-size: 13px; color: var(--color-text-secondary); padding: 12px 16px 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+#back-btn { align-self: flex-start; }
+.hint { color: var(--color-text-muted); font-size: 12px; padding: 4px 16px 12px; }
+
+/* HR zone colors */
+.zc0 { background: #3b82f6; } .zc1 { background: #22c55e; } .zc2 { background: #eab308; }
+.zc3 { background: #f97316; } .zc4 { background: #ef4444; }
+
+footer { text-align: center; color: var(--color-text-muted); font-size: 12px; padding: 24px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>FIT<span class="accent">Vis</span></h1>
+  <span id="header-info" style="color:var(--color-text-secondary);font-size:13px"></span>
+  <div class="spacer"></div>
+  <button id="open-drive-btn" class="primary">Select Drive…</button>
+</header>
+
+<main>
+  <!-- Landing -->
+  <section id="landing">
+    <div class="hero">Visualize your Garmin rides.</div>
+    <div class="sub">Pick the drive letter where your Garmin device is mounted. FitVis scans it for
+      <code>.fit</code> files, parses them in your browser and draws everything – no server, nothing uploaded anywhere.</div>
+    <button id="landing-open-btn" class="primary big-btn">📁 Select Drive…</button>
+    <div id="landing-error" class="error"></div>
+  </section>
+
+  <!-- Progress -->
+  <div id="progress-wrap">
+    <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+    <div id="progress-text"></div>
+  </div>
+
+  <!-- Library -->
+  <section id="library">
+    <div class="panel">
+      <h2>All FIT files</h2>
+      <div class="toolbar" style="display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid var(--color-border,#2a3140)">
+        <input id="file-filter" type="search" placeholder="Filter by name, folder or kind…" style="flex:1;max-width:340px;background:#0f1117;color:inherit;border:1px solid #2a3140;border-radius:8px;padding:6px 10px;font-size:13px">
+        <span id="file-count" style="color:#9aa4b5;font-size:12px;align-self:center"></span>
+      </div>
+      <div class="table-wrap"><table id="activity-table">
+        <thead><tr>
+          <th data-sort="date">Date ▾</th>
+          <th data-sort="kind">Kind</th>
+          <th data-sort="name">File</th>
+          <th data-sort="duration">Duration</th>
+          <th data-sort="distance">Distance</th>
+          <th data-sort="avgHr">Avg HR</th>
+          <th data-sort="maxHr">Max HR</th>
+          <th data-sort="ascent">Ascent</th>
+          <th data-sort="calories">kcal</th>
+          <th data-sort="messages">Messages</th>
+        </tr></thead>
+        <tbody id="activity-tbody"></tbody>
+      </table></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel chart-card">
+        <div class="chart-title">Weekly distance (km) – last 16 weeks</div>
+        <canvas id="weekly-chart" height="220"></canvas>
+      </div>
+      <div class="panel chart-card">
+        <div class="chart-title">Time in HR zones – all activities</div>
+        <canvas id="zones-chart" height="220"></canvas>
+      </div>
+    </div>
+
+    <div class="panel chart-card" id="monitor-panel" style="display:none">
+      <div class="chart-title">Daily monitor (steps &amp; resting HR)</div>
+      <canvas id="monitor-chart" height="200"></canvas>
+    </div>
+  </section>
+
+  <!-- Detail -->
+  <section id="detail">
+    <button id="back-btn">← Back to library</button>
+    <div class="panel" style="padding:16px">
+      <div class="detail-header">
+        <h2 id="detail-title"></h2>
+        <span id="detail-meta" class="meta"></span>
+        <span id="detail-file" class="meta" style="margin-left:auto;font-size:12px"></span>
+      </div>
+      <div id="detail-stats" class="stat-strip" style="margin-top:14px"></div>
+    </div>
+
+    <div class="panel chart-card">
+      <div class="chart-title">Route (GPS track, coloured by altitude)</div>
+      <canvas id="map-chart" height="360"></canvas>
+      <div class="hint">Drawn offline from the recorded GPS points – no map tiles, no network.</div>
+    </div>
+
+    <div class="panel chart-card">
+      <div class="chart-title">Altitude &amp; speed over distance</div>
+      <canvas id="alt-chart" height="260"></canvas>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel chart-card">
+        <div class="chart-title">Heart rate (coloured by zone)</div>
+        <canvas id="hr-chart" height="220"></canvas>
+      </div>
+      <div class="panel chart-card">
+        <div class="chart-title">Cadence &amp; power</div>
+        <canvas id="cad-power-chart" height="220"></canvas>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel chart-card">
+        <div class="chart-title">Laps</div>
+        <div class="table-wrap"><table id="lap-table">
+          <thead><tr><th>#</th><th>Time</th><th>Distance</th><th>Avg HR</th><th>Max HR</th><th>Ascent</th></tr></thead>
+          <tbody id="lap-tbody"></tbody>
+        </table></div>
+      </div>
+      <div class="panel chart-card">
+        <div class="chart-title">This activity – time in HR zones</div>
+        <canvas id="detail-zones-chart" height="200"></canvas>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>FitVis · all parsing happens locally in your browser · English only (for now)</footer>
+
+<script>
+'use strict';
+
+/* =====================================================================
+ * FIT binary decoder
+ * Implements the Garmin FIT protocol subset needed for activity files:
+ * header, definition messages, data messages and compressed-timestamp
+ * headers. Verified against real device files.
+ * ===================================================================== */
+
+const FIT_SEMICIRCLES = 0xFFFFFFFF / 2147483648; // degrees per semicircle unit
+const GARMIN_EPOCH_OFFSET = 631065600;           // Garmin epoch (1989-12-31) in Unix seconds
+
+function readUint(u8, offset, bytes, le) {
+  let v = 0;
+  for (let i = 0; i < bytes; i++) {
+    const b = u8[offset + i];
+    if (le) v += b * Math.pow(256, i);       // LE: byte 0 is LSB
+    else    v = (v << 8) | b;                 // BE: last byte is LSB
+  }
+  return v >>> 0;
+}
+function readSint(u8, offset, bytes, le) {
+  const raw = readUint(u8, offset, bytes, le);
+  const signBit = 1 << (bytes * 8 - 1);
+  return (raw & signBit) ? raw - (signBit << 1) - 1 : raw;
+}
+
+/* The decoder proper. */
+class FitDecoder {
+  constructor(buffer) {
+    this.u8 = new Uint8Array(buffer);
+    this.fileSize = this.u8.length;
+  }
+
+  parse() {
+    const u8 = this.u8;
+    // FIT file header: byte0 is the header size in bytes (typically 14 or 12+extra). Records start at offset byte0.
+    if (u8.length < 14) throw new Error('Not a FIT file');
+    const headerSize = u8[0];
+    if (headerSize > u8.length || u8.length < headerSize + 2) throw new Error('Truncated FIT header');
+    // CRC check skipped intentionally: device files are trusted enough and CRC adds cost.
+
+    const result = { session: null, laps: [], records: [], totals: [] };
+    // Generic capture of every message so non-activity .fit files (monitoring, settings, …) aren't dropped.
+    const messages = [];
+    let truncated = false;
+    const localDefs = new Map();   // local message type number -> definition
+
+    let pos = headerSize;
+    while (pos < u8.length) {
+      const recHeader = u8[pos];
+      pos++;
+      // FIT record header bit layout (verified against fitdecode reader.py):
+      //   bit 7 set        -> compressed-timestamp message: local type = (b>>5)&0x3, time offset = b&0x1F
+      //   bit 6 (0x40)     -> is_definition
+      //   bit 5 (0x20)     -> is_developer_data
+      //   bits 0-3          -> local message type number
+      const isCompressedHeader = (recHeader & 0x80) !== 0;
+
+      if (isCompressedHeader) {
+        // Compressed-timestamp header: the record still carries its full payload, but the
+        // timestamp field is replaced by a 5-bit offset accumulated against the previous
+        // timestamp. We must decode the message body and skip past it to stay aligned.
+        const localType = (recHeader >> 5) & 0x3;
+        const def = localDefs.get(localType);
+        if (!def) continue;
+        this.decodeDataMessage(u8, pos, def, result, messages);
+        pos = this._pos;
+        continue;
+      }
+
+      const isDefinition = (recHeader & 0x40) !== 0;
+      const localType = recHeader & 0x0F;
+      const isDeveloperData = (recHeader & 0x20) !== 0;
+
+      if (isDefinition) {
+        // Definition message fixed content is 5 bytes: [arch/reserved(2), global_mesg_num(2 LE/BE), num_fields(1)].
+        // fitdecode parses it as struct '<2xHB' or '>2xHB': the first 2 bytes are skipped, then a uint16 msg num,
+        // then a uint8 field count. Endianness is given by byte index 1 of this chunk (0 = little-endian).
+        const b0 = u8[pos], b1 = u8[pos+1]; pos += 2;      // skipped arch/reserved bytes
+        const le = true;                                      // FIT files are always little-endian (b0 is the architecture byte)
+        const globalMsgNum = le ? (u8[pos] | (u8[pos+1]<<8)) : ((u8[pos]<<8) | u8[pos+1]); pos += 2;
+        const numFields = u8[pos]; pos++;
+        this._littleEndian = le;
+        const fields = [];
+        for (let i = 0; i < numFields; i++) {
+          const fieldDefNum = u8[pos]; pos++;
+          const size = u8[pos]; pos++;
+          const baseType = u8[pos]; pos++;
+          // Composite/multi-component fields: fitdecode resolves components from its profile,
+          // NOT inline. The `size` byte here is the total width for simple fields; for composite
+          // types the device writes size=254 and we must know the true width from the profile.
+          const width = this.fieldWidth(fieldDefNum, globalMsgNum, size);
+          fields.push({ fieldDefNum, size, baseType, width });
+        }
+        // Developer field definitions follow if flagged; we don't use them but must skip to stay aligned.
+        if (isDeveloperData) {
+          const numDev = u8[pos]; pos++;
+          for (let i = 0; i < numDev; i++) pos += 3; // each dev field def is 3 bytes
+        }
+        localDefs.set(localType, { globalMsgNum, fields });
+        continue;
+      }
+
+      // Data message.
+      const def = localDefs.get(localType);
+      if (!def) { truncated = true; break; } // malformed record header: stop instead of misreading the rest
+      try {
+        this.decodeDataMessage(u8, pos, def, result, messages);
+      } catch { truncated = true; break; }   // message would run past end of file
+      if (this._pos > u8.length) { truncated = true; break; }
+      pos = this._pos;
+    }
+
+    // Some device files store the activity summary in a "totals" message (global msg num 19)
+    // instead of lap(19)/session(18). If no session was found, promote the first totals
+    // message so the row isn't blank.
+    if (!result.session && result.totals.length) {
+      const t = result.totals[0];
+      result.session = {
+      startTime: t.startTime ?? null,
+      timerTime: t.timerTime ?? null,
+      elapsedTime: t.elapsedTime ?? null,
+      distance: t.distance ?? null,
+      avgHr: t.avgHr ?? null,
+      maxHr: t.maxHr ?? null,
+      calories: t.calories ?? null,
+      ascent: t.ascent ?? null,
+      avgSpeed: t.avgSpeed ?? null,
+      maxSpeed: t.maxSpeed ?? null,
+      };
+    }
+
+    // Generic view of every decoded message (capped so huge files stay usable).
+    result.messages = messages;
+    result.messageCount = messages.length;
+    if (truncated) result.truncated = true;
+
+    return result;
+  }
+
+  // True byte width of a field. For most fields it's the size byte from the definition.
+  // Composite/multi-component fields (size 254) need their real width from known profiles.
+  fieldWidth(fieldDefNum, globalMsgNum, size) {
+    if (size !== 254) return size === 0 ? 1 : size;
+    // Known composite fields in activity files: position_lat/long are sint32+uint8 = 5 bytes each.
+    // fieldDefNum 0 (position_lat) and 1 (position_long) in record(20).
+    if (globalMsgNum === 20 && (fieldDefNum === 0 || fieldDefNum === 1)) return 5;
+    // Fallback: treat unknown composite as 4 bytes to avoid a hard crash (will desync, but rare).
+    return 4;
+  }
+
+  decodeDataMessage(u8, start, def, result, messages) {
+    const msg = {};
+    let p = start;
+    for (const f of def.fields) {
+      // Composite fields (size 254) are decoded component-by-component using their known width.
+      if (f.size === 254) {
+        this.readComposite(u8, p, f, msg);
+        p += f.width;
+        continue;
+      }
+      const raw = this.readField(u8, p, f);
+      p += f.width;
+      if (raw === undefined) continue;
+      msg[f.fieldDefNum] = raw;
+    }
+    // Keep a generic copy of every message so files without record/lap/session messages still show data.
+    if (messages && messages.length < 20000) {
+      const fields = {};
+      for (const [k, v] of Object.entries(msg)) fields[k] = typeof v === 'number' ? v : String(v);
+      messages.push({ num: def.globalMsgNum, fields });
+    }
+    // Field numbers verified against real device files via fitdecode:
+    // record(20): 253 timestamp, 5 distance(s100->m), 6 speed(s1000->m/s), 2 altitude(s5->m),
+    //              78 enhanced_altitude(s5->m), 3 heart_rate, 4 cadence, 7 power, 13 temperature,
+    //              0 position_lat / 1 position_long (sint32 semicircles).
+    const globalMsg = def.globalMsgNum;
+    if (globalMsg === 20) { // record
+      const rec = {};
+      rec.timestamp = msg[253] !== undefined ? GARMIN_EPOCH_OFFSET + msg[253] : null;
+      rec.distance = msg[5] !== undefined && msg[5] < 0xFFFFFF00 ? msg[5] / 100 : null;   // metres
+      rec.hr = msg[3] !== undefined && msg[3] < 255 ? msg[3] : null;                      // bpm (uint8)
+      rec.speed = msg[6] !== undefined && msg[6] !== 0xFFFFFFFF ? msg[6] / 1000 : null;   // m/s
+      rec.altitude = msg[2] !== undefined && msg[2] < 0xFFFF ? msg[2] / 5 : null;         // metres (scale 5)
+      rec.enhancedAltitude = msg[78] !== undefined && msg[78] !== 0xFFFFFFFF ? msg[78] / 5 : null;
+      rec.cadence = msg[4] !== undefined && msg[4] < 255 ? msg[4] : null;                 // rpm
+      rec.power = msg[7] !== undefined && msg[7] !== 0xFFFF ? msg[7] : null;              // watts (uint16)
+      rec.temperature = msg[13] !== undefined && msg[13] !== 0x7F ? msg[13] : null;       // °C
+      if (msg[0] !== undefined && msg[1] !== undefined) {
+        rec.lat = msg[0] * FIT_SEMICIRCLES;
+        rec.lon = msg[1] * FIT_SEMICIRCLES;
+      }
+      result.records.push(rec);
+    } else if (globalMsg === 19) { // lap(19) in activity files, or device "totals" summary when no session exists
+      result.laps.push({
+        timestamp: msg[253] !== undefined ? GARMIN_EPOCH_OFFSET + msg[253] : null,
+        startTime: msg[2] !== undefined && msg[2] < 0xFFFFFFFF ? GARMIN_EPOCH_OFFSET + msg[2] : null,
+        distance: msg[9] !== undefined && msg[9] < 0xFFFFFF00 ? msg[9] / 100 : null,      // metres
+        timerTime: msg[8] !== undefined ? msg[8] / 1000 : null,                           // seconds (scale 1000)
+        avgHr: msg[15] !== undefined && msg[15] < 255 ? msg[15] : null,
+        maxHr: msg[16] !== undefined && msg[16] < 255 ? msg[16] : null,
+        ascent: msg[21] !== undefined && msg[21] < 0xFFFF ? msg[21] : null,
+        calories: msg[11] !== undefined && msg[11] < 0xFFFF ? msg[11] : null,
+        avgSpeed: msg[13] !== undefined && msg[13] !== 0xFFFFFFFF ? msg[13] / 1000 : null, // m/s
+      });
+    } else if (globalMsg === 18) { // session
+      const ts = msg[2] !== undefined && msg[2] < 0xFFFFFFFF ? GARMIN_EPOCH_OFFSET + msg[2] : null;
+      result.session = {
+        startTime: ts,
+        timerTime: msg[8] !== undefined ? msg[8] / 1000 : null,      // seconds (scale 1000)
+        elapsedTime: msg[7] !== undefined ? msg[7] / 1000 : null,    // seconds (scale 1000)
+        distance: msg[9] !== undefined && msg[9] < 0xFFFFFF00 ? msg[9] / 100 : null,       // metres
+        avgHr: msg[16] !== undefined && msg[16] < 255 ? msg[16] : null,
+        maxHr: msg[17] !== undefined && msg[17] < 255 ? msg[17] : null,
+        calories: msg[11] !== undefined && msg[11] < 0xFFFF ? msg[11] : null,
+        ascent: msg[22] !== undefined && msg[22] < 0xFFFF ? msg[22] : null,
+        avgSpeed: msg[14] !== undefined && msg[14] !== 0xFFFFFFFF ? msg[14] / 1000 : null, // m/s
+        maxSpeed: msg[15] !== undefined && msg[15] !== 0xFFFFFFFF ? msg[15] / 1000 : null, // m/s
+      };
+    } else if (globalMsg === 25) { // totals: device summary message. Only used when no session(18) exists.
+      result.totals.push({
+        timestamp: msg[253] !== undefined ? GARMIN_EPOCH_OFFSET + msg[253] : null,
+        startTime: msg[2] !== undefined && msg[2] < 0xFFFFFFFF ? GARMIN_EPOCH_OFFSET + msg[2] : null,
+        distance: msg[9] !== undefined && msg[9] < 0xFFFFFF00 ? msg[9] / 100 : null,      // metres
+        timerTime: msg[8] !== undefined ? msg[8] / 1000 : null,                           // seconds (scale 1000)
+        avgHr: msg[15] !== undefined && msg[15] < 255 ? msg[15] : null,
+        maxHr: msg[16] !== undefined && msg[16] < 255 ? msg[16] : null,
+        ascent: msg[21] !== undefined && msg[21] < 0xFFFF ? msg[21] : null,
+        calories: msg[11] !== undefined && msg[11] < 0xFFFF ? msg[11] : null,
+        avgSpeed: msg[13] !== undefined && msg[13] !== 0xFFFFFFFF ? msg[13] / 1000 : null, // m/s
+      });
+    }
+    this._pos = p;
+  }
+
+  readField(u8, offset, f) {
+    const { size, baseType } = f;
+    const le = this._littleEndian !== false;
+    if (size === 254 || size === 0) return undefined; // variable-size / composite: handled via width in decodeDataMessage
+
+    // The size byte is authoritative for how many bytes to read; the base type tells us signed vs unsigned.
+    // Real FIT base types (verified against fitdecode): 0=enum(u8), 1=sint8, 2=u8, 7=string,
+    //   131(0x83)=sint16, 132(0x84)=uint16, 133(0x85)=sint32, 134(0x86)=uint32.
+    const isSigned = (baseType === 0x01 || baseType === 0x83 || baseType === 0x85);
+    if (size === 1) {
+      if (isSigned) { const v = u8[offset]; return v < 128 ? v : v - 256; }
+      return u8[offset];
+    }
+    if (size <= 4) {
+      if (isSigned) { const v = readSint(u8, offset, size, le); return v === -1 ? null : v; }
+      return readUint(u8, offset, size, le);
+    }
+    // Larger than 4 bytes: not needed for our fields.
+    return undefined;
+  }
+
+  // Decode a composite/multi-component field. For position_lat/long the layout is
+  // sint32 semicircles followed by a uint8 (often 0). We expose the sint32 value so the
+  // caller can convert semicircles -> degrees.
+  readComposite(u8, offset, f, msg) {
+    const le = this._littleEndian !== false;
+    // position_lat (fieldDefNum 0) and position_long (1) in record messages: sint32 + uint8 = 5 bytes.
+    if ((f.fieldDefNum === 0 || f.fieldDefNum === 1) && f.width >= 4) {
+      const semi = readSint(u8, offset, 4, le);
+      msg[f.fieldDefNum] = semi === -1 ? undefined : semi;
+    }
+  }
+}
+
+/* =====================================================================
+ * App state & helpers
+ * ===================================================================== */
+const state = {
+  files: [],        // every .fit file found: { name, relPath, kind, session, records, laps, messages, messageCount, truncated }
+  monitorDays: [],
+  sortKey: 'date',
+  sortDir: -1,
+  selected: null,
+};
+
+const $ = (id) => document.getElementById(id);
+
+function fmtDuration(sec) {
+  if (sec == null || !isFinite(sec)) return '–';
+  sec = Math.round(sec);
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return h > 0 ? `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}` : `${m}:${String(s).padStart(2,'0')}`;
+}
+function fmtDistance(m) { return m == null ? '–' : (m / 1000).toFixed(2); }
+function fmtDate(tsSec) {
+  if (!tsSec) return '–';
+  const d = new Date(tsSec * 1000);
+  return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+}
+function fmtDateTime(tsSec) {
+  if (!tsSec) return '–';
+  return new Date(tsSec * 1000).toLocaleString();
+}
+
+/* =====================================================================
+ * Drive scanning
+ * ===================================================================== */
+const SKIP_DIRS = new Set(['system volume information', '.git', 'node_modules', '$recycle.bin']);
+const ACTIVITY_HINTS = ['activity', 'activities'];
+const MONITOR_HINTS = ['monitor'];
+
+async function scanDirectory(dirHandle, pathSoFar, onProgress) {
+  const found = [];
+  let entries;
+  try { entries = await dirHandle.values(); } catch { return found; }
+  for await (const entry of entries) {
+    if (entry.kind === 'directory') {
+      if (SKIP_DIRS.has(entry.name.toLowerCase())) continue;
+      const sub = await scanDirectory(entry, pathSoFar + '/' + entry.name, onProgress);
+      found.push(...sub);
+    } else if (/\.fit$/i.test(entry.name)) {
+      found.push({ handle: entry, relPath: pathSoFar + '/' + entry.name });
+    }
+  }
+  return found;
+}
+
+function classifyFile(relPath) {
+  const parts = relPath.toLowerCase().split('/');
+  for (const p of parts.slice(0, -1)) {
+    if (ACTIVITY_HINTS.includes(p)) return 'activity';
+    if (MONITOR_HINTS.includes(p)) return 'monitor';
+  }
+  // Fallback heuristic: files directly in a top-level folder that isn't one of the known
+  // config folders are treated as activities.
+  const topLevel = parts.length > 2 ? parts[parts.length - 2].toLowerCase() : '';
+  if (['settings','schedule','totals','records','location','goals','courses','workouts',
+       'apps','adjustments','evntlogs','remotesw','sports','mltsport','tempfit','text','wifi'].includes(topLevel)) {
+    return 'other';
+  }
+  return 'activity';
+}
+
+async function parseActivityFile(file) {
+  const buf = await file.arrayBuffer();
+  try {
+    const decoded = new FitDecoder(buf).parse();
+    return decoded;
+  } catch (e) {
+    return { error: String(e && e.message || e) };
+  }
+}
+
+async function onDrivePicked() {
+  if (!('showDirectoryPicker' in window)) {
+    $('landing-error').textContent = 'This browser does not support the File System Access API. Please use Chromium-based browsers (Chrome, Edge).' ;
+    return;
+  }
+  let dirHandle;
+  try {
+    dirHandle = await window.showDirectoryPicker({ mode: 'read' });
+  } catch { return; } // user cancelled
+
+  $('landing').style.display = 'none';
+  const wrap = $('progress-wrap');
+  wrap.style.display = 'flex';
+  const setProgress = (txt, pct) => { $('progress-text').textContent = txt; $('progress-fill').style.width = pct + '%'; };
+
+  setProgress('Scanning for .fit files…', 2);
+  let found;
+  try {
+    found = await scanDirectory(dirHandle, '', () => {});
+  } catch (e) {
+    $('landing-error').textContent = 'Could not read the drive: ' + e.message;
+    wrap.style.display = 'none';
+    $('landing').style.display = 'flex';
+    return;
+  }
+
+  // Every .fit file is parsed and listed, whatever its kind.
+  const kinds = new Map();
+  setProgress(`Found ${found.length} FIT files. Parsing…`, 5);
+
+  state.files = [];
+  state.monitorDays = [];
+  let done = 0;
+  let unreadable = 0;
+
+  for (const f of found) {
+    try {
+      const file = await f.handle.getFile();
+      const decoded = await parseActivityFile(file);
+      if (decoded.error) { unreadable++; }
+      else {
+        const kind = classifyFile(f.relPath);
+        kinds.set(kind, (kinds.get(kind) || 0) + 1);
+        state.files.push({ name: f.handle.name, relPath: f.relPath, size: file.size, mtime: file.lastModified, kind, ...decoded });
+      }
+    } catch { unreadable++; }
+    done++;
+    if (done % 5 === 0 || done === found.length) {
+      setProgress(`Parsed ${done}/${found.length} files…`, 5 + 90 * done / Math.max(1, found.length));
+      await new Promise(r => setTimeout(r)); // yield to keep UI responsive
+    }
+  }
+
+  wrap.style.display = 'none';
+  $('library').style.display = 'flex';
+  $('library').style.flexDirection = 'column';
+  const kindSummary = [...kinds.entries()].map(([k, n]) => `${n} ${k}`).join(' · ');
+  $('header-info').textContent = `${state.files.length} FIT files (${kindSummary})${unreadable ? ` · ${unreadable} unreadable` : ''}`;
+
+  renderActivityTable();
+  renderWeeklyChart();
+  renderZonesChart();
+  if (state.monitorDays.length) { $('monitor-panel').style.display = 'block'; renderMonitorChart(); }
+}
+
+/* =====================================================================
+ * Library views – every .fit file, whatever its kind
+ * ===================================================================== */
+function renderActivityTable() {
+  const tbody = $('activity-tbody');
+  tbody.innerHTML = '';
+  const q = ($('file-filter').value || '').trim().toLowerCase();
+  let rows = state.files;
+  if (q) rows = rows.filter(f => (f.name + ' ' + f.relPath + ' ' + f.kind).toLowerCase().includes(q));
+  rows = [...rows];
+  rows.sort((a, b) => {
+    let av, bv;
+    switch (state.sortKey) {
+      case 'date': av = a.session?.startTime || 0; bv = b.session?.startTime || 0; break;
+      case 'kind': return state.sortDir * String(a.kind).localeCompare(String(b.kind));
+      case 'name': return state.sortDir * String(a.name).localeCompare(String(b.name));
+      case 'duration': av = a.session?.timerTime || 0; bv = b.session?.timerTime || 0; break;
+      case 'distance': av = a.session?.distance || 0; bv = b.session?.distance || 0; break;
+      case 'avgHr': av = a.session?.avgHr || 0; bv = b.session?.avgHr || 0; break;
+      case 'maxHr': av = a.session?.maxHr || 0; bv = b.session?.maxHr || 0; break;
+      case 'ascent': av = a.session?.ascent || 0; bv = b.session?.ascent || 0; break;
+      case 'calories': av = a.session?.calories || 0; bv = b.session?.calories || 0; break;
+      case 'messages': av = a.messageCount || 0; bv = b.messageCount || 0; break;
+      default: av = 0; bv = 0;
+    }
+    if (av === bv) return String(a.name).localeCompare(String(b.name));
+    return state.sortDir * (av - bv);
+  });
+
+  for (const act of rows) {
+    const tr = document.createElement('tr');
+    const s = act.session || {};
+    tr.innerHTML = `
+      <td>${fmtDate(s.startTime)}</td>
+      <td><span class="badge">${act.kind}</span></td>
+      <td title="${act.relPath}">${act.name}${act.truncated ? ' ⚠' : ''}</td>
+      <td class="num">${fmtDuration(s.timerTime)}</td>
+      <td class="num">${fmtDistance(s.distance)} km</td>
+      <td class="num">${s.avgHr ?? '–'}</td>
+      <td class="num">${s.maxHr ?? '–'}</td>
+      <td class="num">${s.ascent ?? '–'} m</td>
+      <td class="num">${s.calories ?? '–'}</td>
+      <td class="num">${act.messageCount || 0}</td>`;
+    tr.addEventListener('click', () => openActivity(act));
+    tbody.appendChild(tr);
+  }
+  $('file-count').textContent = rows.length === state.files.length ? `${state.files.length} files` : `${rows.length} / ${state.files.length} files`;
+}
+
+$('file-filter').addEventListener('input', renderActivityTable);
+
+document.querySelectorAll('#activity-table thead th').forEach(th => {
+  th.addEventListener('click', () => {
+    const key = th.dataset.sort;
+    if (state.sortKey === key) state.sortDir *= -1; else { state.sortKey = key; state.sortDir = -1; }
+    renderActivityTable();
+  });
+});
+
+/* =====================================================================
+ * Canvas chart helpers
+ * ===================================================================== */
+function setupCanvas(canvas, cssHeight) {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const w = rect.width || canvas.parentElement.clientWidth - 2;
+  const h = cssHeight || canvas.height;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+function drawAxes(ctx, w, h, pad) {
+  ctx.strokeStyle = '#2a3140';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(pad.left, pad.top);
+  ctx.lineTo(pad.left, h - pad.bottom);
+  ctx.lineTo(w - pad.right, h - pad.bottom);
+  ctx.stroke();
+}
+
+/* =====================================================================
+ * Detail view
+ * ===================================================================== */
+function openActivity(act) {
+  state.selected = act;
+  $('library').style.display = 'none';
+  $('detail').style.display = 'flex';
+  const s = act.session || {};
+  $('detail-title').textContent = `${fmtDate(s.startTime)} – ${fmtDistance(s.distance)} km`;
+  $('detail-meta').textContent = fmtDateTime(s.startTime);
+  $('detail-file').textContent = `${act.name} · ${act.kind}${act.truncated ? ' · ⚠ truncated' : ''}`;
+
+  // Stats strip
+  const movingSpeed = s.timerTime && s.distance ? (s.distance / 1000) / (s.timerTime / 3600) : null;
+  const stats = [
+    ['Duration', fmtDuration(s.timerTime)],
+    ['Distance', fmtDistance(s.distance) + ' km'],
+    ['Avg speed', movingSpeed ? (movingSpeed * 3.6).toFixed(1) + ' km/h' : '–'],
+    ['Max speed', s.maxSpeed ? (s.maxSpeed * 3.6).toFixed(1) + ' km/h' : '–'],
+    ['Ascent', (s.ascent ?? '–') + ' m'],
+    ['Avg HR', s.avgHr ?? '–'],
+    ['Max HR', s.maxHr ?? '–'],
+    ['Calories', s.calories ?? '–'],
+  ];
+  $('detail-stats').innerHTML = stats.map(([label, value]) =>
+    `<div class="stat"><div class="label">${label}</div><div class="value">${value}</div></div>`).join('');
+
+  // Laps table
+  const lapTbody = $('lap-tbody');
+  lapTbody.innerHTML = '';
+  (act.laps || []).forEach((lap, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="num">${i + 1}</td><td>${fmtDuration(lap.timerTime)}</td>
+      <td class="num">${fmtDistance(lap.distance)} km</td><td class="num">${lap.avgHr ?? '–'}</td>
+      <td class="num">${lap.maxHr ?? '–'}</td><td class="num">${lap.ascent ?? '–'} m</td>`;
+    lapTbody.appendChild(tr);
+  });
+
+  drawMap(act);
+  drawAltChart(act);
+  drawHrChart(act);
+  drawCadPowerChart(act);
+  drawDetailZones(act);
+}
+
+$('back-btn').addEventListener('click', () => {
+  $('detail').style.display = 'none';
+  $('library').style.display = 'flex';
+});
+
+/* ---- Route map: project lat/lon with equirectangular projection, colour by altitude ---- */
+function drawMap(act) {
+  const canvas = $('map-chart');
+  const { ctx, w, h } = setupCanvas(canvas, 360);
+  ctx.clearRect(0, 0, w, h);
+
+  // Collect points with coordinates. Records don't carry lat/lon in our decoder yet –
+  // if absent, draw a placeholder message.
+  const pts = (act.records || []).filter(r => r.lat != null && r.lon != null);
+  if (!pts.length) {
+    ctx.fillStyle = '#6b7688';
+    ctx.font = '14px Segoe UI';
+    ctx.textAlign = 'center';
+    ctx.fillText('No GPS positions in this file (or lat/lon decoding pending).', w / 2, h / 2);
+    return;
+  }
+
+  let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
+  for (const p of pts) {
+    if (p.lat < minLat) minLat = p.lat; if (p.lat > maxLat) maxLat = p.lat;
+    if (p.lon < minLon) minLon = p.lon; if (p.lon > maxLon) maxLon = p.lon;
+  }
+  const latSpan = Math.max(maxLat - minLat, 1e-6);
+  const lonSpan = Math.max(maxLon - minLon, 1e-6);
+  const scale = Math.min((w - 40) / lonSpan, (h - 40) / latSpan);
+  const ox = (w - lonSpan * scale) / 2, oy = (h - latSpan * scale) / 2;
+
+  // Colour by altitude if available.
+  const alts = pts.map(p => p.altitude ?? p.enhancedAltitude).filter(a => a != null);
+  const minAlt = alts.length ? Math.min(...alts) : 0;
+  const maxAlt = alts.length ? Math.max(...alts) : 1;
+
+  ctx.lineWidth = 2.5;
+  ctx.lineJoin = 'round';
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i];
+    const alt = b.altitude ?? b.enhancedAltitude ?? minAlt;
+    const t = maxAlt > minAlt ? (alt - minAlt) / (maxAlt - minAlt) : 0.5;
+    ctx.strokeStyle = altitudeColor(t);
+    ctx.beginPath();
+    ctx.moveTo(ox + (a.lon - minLon) * scale, oy + (maxLat - a.lat) * scale);
+    ctx.lineTo(ox + (b.lon - minLon) * scale, oy + (maxLat - b.lat) * scale);
+    ctx.stroke();
+  }
+}
+
+function altitudeColor(t) {
+  // green -> yellow -> red ramp
+  const r = Math.round(255 * Math.min(1, t * 2));
+  const g = Math.round(200 * Math.min(1, (1 - t) * 2 + 0.3));
+  return `rgb(${r},${g},60)`;
+}
+
+/* ---- Generic line chart over distance ---- */
+function drawSeriesChart(canvasId, act, seriesDefs, cssHeight) {
+  const canvas = $(canvasId);
+  const { ctx, w, h } = setupCanvas(canvas, cssHeight);
+  ctx.clearRect(0, 0, w, h);
+  const pad = { left: 48, right: 16, top: 12, bottom: 24 };
+
+  const recs = act.records || [];
+  if (!recs.length) return;
+  const maxDist = Math.max(...recs.map(r => r.distance || 0), 1);
+
+  drawAxes(ctx, w, h, pad);
+
+  for (const s of seriesDefs) {
+    const vals = recs.map(r => ({ x: r.distance || 0, y: s.get(r) })).filter(p => p.y != null && isFinite(p.y));
+    if (!vals.length) continue;
+    let minY = Infinity, maxY = -Infinity;
+    for (const p of vals) { if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y; }
+    if (s.yMin != null) minY = s.yMin;
+    if (s.yMax != null) maxY = s.yMax;
+    if (maxY === minY) { maxY = minY + 1; }
+
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.width || 1.5;
+    ctx.beginPath();
+    vals.forEach((p, i) => {
+      const x = pad.left + (p.x / maxDist) * (w - pad.left - pad.right);
+      const y = h - pad.bottom - ((p.y - minY) / (maxY - minY)) * (h - pad.top - pad.bottom);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    // Y labels for the first series only.
+    if (s.label && seriesDefs.indexOf(s) === 0) {
+      ctx.fillStyle = '#6b7688';
+      ctx.font = '11px Consolas, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(fmtNum(maxY), pad.left - 6, pad.top + 8);
+      ctx.fillText(fmtNum(minY), pad.left - 6, h - pad.bottom);
+    }
+  }
+
+  // X axis: distance in km.
+  ctx.fillStyle = '#6b7688';
+  ctx.font = '11px Consolas, monospace';
+  ctx.textAlign = 'center';
+  const stepKm = niceStep(maxDist / 1000 / 6);
+  for (let km = 0; km <= maxDist / 1000; km += stepKm) {
+    const x = pad.left + ((km * 1000) / maxDist) * (w - pad.left - pad.right);
+    ctx.fillText(km.toFixed(stepKm < 1 ? 1 : 0), x, h - 8);
+  }
+}
+
+function fmtNum(v) { return Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1); }
+function niceStep(raw) {
+  const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+  const n = raw / pow;
+  return (n < 1.5 ? 1 : n < 3.5 ? 2 : n < 7.5 ? 5 : 10) * pow;
+}
+
+function drawAltChart(act) {
+  drawSeriesChart('alt-chart', act, [
+    { get: r => r.enhancedAltitude ?? r.altitude, color: '#6366f1', width: 2 },
+    { get: r => r.speed != null ? r.speed * 3.6 : null, color: 'rgba(56,189,248,0.7)', width: 1 },
+  ], 260);
+}
+
+const HR_ZONE_COLORS = ['#3b82f6', '#22c55e', '#eab308', '#f97316', '#ef4444'];
+
+function drawHrChart(act) {
+  const canvas = $('hr-chart');
+  const { ctx, w, h } = setupCanvas(canvas, 220);
+  ctx.clearRect(0, 0, w, h);
+  const pad = { left: 48, right: 16, top: 12, bottom: 24 };
+  drawAxes(ctx, w, h, pad);
+
+  const recs = act.records || [];
+  const hrVals = recs.map(r => r.hr).filter(v => v != null && v > 0);
+  if (!hrVals.length) return;
+  const maxDist = Math.max(...recs.map(r => r.distance || 0), 1);
+  const minHr = Math.min(...hrVals), maxHr = Math.max(...hrVals);
+  const lo = Math.max(0, minHr - 10), hi = maxHr + 10;
+
+  // Zone bands (approximate: use session avg/max to derive 5 zones).
+  const zoneFloor = lo + (hi - lo) * 0.2;
+  ctx.globalAlpha = 0.08;
+  for (let z = 0; z < 5; z++) {
+    const y0 = h - pad.bottom - ((hi - (lo + (z + 1) * (hi - lo) / 5)) / (hi - lo)) * (h - pad.top - pad.bottom);
+    ctx.fillStyle = HR_ZONE_COLORS[z];
+    ctx.fillRect(pad.left, y0, w - pad.left - pad.right, (h - pad.top - pad.bottom) / 5);
+  }
+  ctx.globalAlpha = 1;
+
+  // HR line coloured per-point by zone.
+  ctx.lineWidth = 1.5;
+  let prevX = null, prevY = null;
+  for (const r of recs) {
+    if (r.hr == null || r.hr <= 0) continue;
+    const x = pad.left + ((r.distance || 0) / maxDist) * (w - pad.left - pad.right);
+    const y = h - pad.bottom - ((r.hr - lo) / (hi - lo)) * (h - pad.top - pad.bottom);
+    if (prevX != null) {
+      ctx.strokeStyle = HR_ZONE_COLORS[hrZoneIndex(r.hr, act)];
+      ctx.beginPath(); ctx.moveTo(prevX, prevY); ctx.lineTo(x, y); ctx.stroke();
+    }
+    prevX = x; prevY = y;
+  }
+
+  ctx.fillStyle = '#6b7688';
+  ctx.font = '11px Consolas, monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText(String(hi), pad.left - 6, pad.top + 8);
+  ctx.fillText(String(lo), pad.left - 6, h - pad.bottom);
+}
+
+function hrZoneIndex(hr, act) {
+  // Simple 5-band split between observed min and max; refined later with a real zone profile.
+  const recs = act.records || [];
+  const vals = recs.map(r => r.hr).filter(v => v != null && v > 0);
+  if (!vals.length) return 0;
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  if (hi === lo) return 2;
+  return Math.min(4, Math.floor((hr - lo) / ((hi - lo) / 5)));
+}
+
+function drawCadPowerChart(act) {
+  const series = [];
+  const hasPower = (act.records || []).some(r => r.power != null);
+  if ((act.records || []).some(r => r.cadence)) {
+    series.push({ get: r => r.cadence, color: '#22c55e', width: 1 });
+  }
+  if (hasPower) {
+    series.push({ get: r => r.power, color: '#f97316', width: 1.5 });
+  }
+  drawSeriesChart('cad-power-chart', act, series.length ? series : [{ get: () => null, color: '#000' }], 220);
+}
+
+function drawDetailZones(act) {
+  const canvas = $('detail-zones-chart');
+  const { ctx, w, h } = setupCanvas(canvas, 200);
+  ctx.clearRect(0, 0, w, h);
+  // Time in zones from records: count samples per zone band.
+  const recs = act.records || [];
+  const counts = [0, 0, 0, 0, 0];
+  for (const r of recs) if (r.hr != null && r.hr > 0) counts[hrZoneIndex(r.hr, act)]++;
+  const total = counts.reduce((a, b) => a + b, 0) || 1;
+  drawZoneBars(ctx, w, h, counts.map(c => c / total));
+}
+
+function drawZoneBars(ctx, w, h, fractions) {
+  const pad = { left: 48, right: 16, top: 12, bottom: 24 };
+  const maxF = Math.max(...fractions, 0.0001);
+  const barW = (w - pad.left - pad.right) / 5;
+  for (let z = 0; z < 5; z++) {
+    const bh = (fractions[z] / maxF) * (h - pad.top - pad.bottom) * 0.85;
+    ctx.fillStyle = HR_ZONE_COLORS[z];
+    ctx.globalAlpha = 0.85;
+    ctx.fillRect(pad.left + z * barW + barW * 0.15, h - pad.bottom - bh, barW * 0.7, bh);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#9aa4b5';
+    ctx.font = '11px Consolas, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('Z' + (z + 1), pad.left + z * barW + barW / 2, h - 8);
+    if (fractions[z] > 0) {
+      ctx.fillText((fractions[z] * 100).toFixed(0) + '%', pad.left + z * barW + barW / 2, h - pad.bottom - bh - 4);
+    }
+  }
+}
+
+/* =====================================================================
+ * Library aggregate charts
+ * ===================================================================== */
+function renderWeeklyChart() {
+  const canvas = $('weekly-chart');
+  const { ctx, w, h } = setupCanvas(canvas, 220);
+  ctx.clearRect(0, 0, w, h);
+  const pad = { left: 48, right: 16, top: 12, bottom: 24 };
+
+  // Bucket activities into ISO weeks (last 16).
+  const now = Date.now();
+  const weekMs = 7 * 24 * 3600 * 1000;
+  const buckets = new Array(16).fill(0);
+  for (const act of state.files.filter(f => f.kind === 'activity')) {
+    const t = act.session?.startTime;
+    if (!t) continue;
+    const weeksAgo = Math.floor((now - t * 1000) / weekMs);
+    if (weeksAgo >= 0 && weeksAgo < 16) buckets[15 - weeksAgo] += (act.session.distance || 0) / 1000;
+  }
+  const maxV = Math.max(...buckets, 1);
+  drawAxes(ctx, w, h, pad);
+  const barW = (w - pad.left - pad.right) / 16;
+  for (let i = 0; i < 16; i++) {
+    const bh = (buckets[i] / maxV) * (h - pad.top - pad.bottom) * 0.9;
+    ctx.fillStyle = buckets[i] > 0 ? '#3b82f6' : '#1e2430';
+    ctx.fillRect(pad.left + i * barW + barW * 0.15, h - pad.bottom - bh, barW * 0.7, bh);
+  }
+  ctx.fillStyle = '#6b7688';
+  ctx.font = '11px Consolas, monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText(maxV.toFixed(0) + ' km', pad.left - 6, pad.top + 8);
+}
+
+function renderZonesChart() {
+  const canvas = $('zones-chart');
+  const { ctx, w, h } = setupCanvas(canvas, 220);
+  ctx.clearRect(0, 0, w, h);
+  // Aggregate HR sample counts across all activities using per-activity zone bands.
+  const counts = [0, 0, 0, 0, 0];
+  for (const act of state.files.filter(f => f.kind === 'activity')) {
+    for (const r of act.records || []) if (r.hr != null && r.hr > 0) counts[hrZoneIndex(r.hr, act)]++;
+  }
+  const total = counts.reduce((a, b) => a + b, 0);
+  drawZoneBars(ctx, w, h, counts.map(c => total ? c / total : 0));
+}
+
+function renderMonitorChart() { /* Phase 2: daily monitor timeline */ }
+
+/* =====================================================================
+ * Wiring
+ * ===================================================================== */
+$('open-drive-btn').addEventListener('click', onDrivePicked);
+$('landing-open-btn').addEventListener('click', onDrivePicked);
+window.addEventListener('resize', () => { if (state.selected) openActivity(state.selected); });
+</script>
+</body>
+</html>

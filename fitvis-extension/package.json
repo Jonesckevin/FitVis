@@ -1,0 +1,74 @@
+{
+  "name": "fitvis",
+  "displayName": "FitVis – Garmin FIT Visualizer",
+  "description": "Parse .FIT activity files and visualize them: route map, altitude/speed, heart-rate zones, laps and weekly aggregates.",
+  "version": "0.2.0",
+  "publisher": "JonesCKevin",
+  "license": "MIT",
+  "readme": "../README.md",
+  "bugs": {
+    "url": "https://github.com/jonesckevin/fitvis/issues"
+  },
+  "homepage": "https://github.com/jonesckevin/fitvis#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jonesckevin/fitvis.git"
+  },
+  "keywords": [
+    "garmin",
+    "fit",
+    "fitness",
+    "activity",
+    "visualization",
+    "charts",
+    "heart rate",
+    "gps",
+    "offline"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "icon": "icon.png",
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "fitvis.openFile",
+        "title": "FitVis: Open FIT File",
+        "icon": "$(activity)"
+      },
+      {
+        "command": "fitvis.scanFolder",
+        "title": "FitVis: Scan Folder for .FIT Files"
+      },
+      {
+        "command": "fitvis.showData",
+        "title": "FitVis: Show All Data (Table)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "fitvis.openFile",
+          "when": "resourceExtname =~ /\\.fit$/i",
+          "group": "1_fitvis@0"
+        },
+        {
+          "command": "fitvis.showData",
+          "when": "resourceExtname =~ /\\.fit$/i",
+          "group": "1_fitvis@1"
+        },
+        {
+          "command": "fitvis.scanFolder",
+          "when": "explorerResourceIsFolder",
+          "group": "1_fitvis"
+        }
+      ]
+    }
+  }
+}
